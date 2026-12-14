@@ -29,11 +29,12 @@ Paste a link (YouTube, Vimeo, Instagram, TikTok, X, SoundCloud, Twitch, Reddit a
 | 💬 **Download subtitles** | With the video or on their own, in SRT, VTT, LRC or TXT. If the site has none in the language you want, VideoStudio translates them, or the AI generates them from the speech. |
 | 🔤 **Generate subtitles** | The AI listens to the speech and writes subtitles, with each word's timing: classic sentences (up to 2 lines) or **word by word**, Reels style. In the video's language or **translated into another one**. Put them inside the video (toggle on/off in the player), burn them into the picture, put them inside the audio as synced lyrics, and/or save them as separate files. |
 | 🌐 **Translate subtitles** | Subtitle files from your computer (SRT, VTT, LRC), a site's subtitles, or the speech of any video, into 24 languages. Free Google Translate, or AI with your own key for more natural results. |
-| 📝 **Transcribe** | Video or audio to text (TXT, SRT, VTT), on your computer. |
+| 📝 **Transcribe** | Video or audio to text (TXT, SRT, VTT), on your computer, in the original language or **translated into another one**. |
 | 🔄 **Convert** | Between video and audio formats, using your graphics card when possible. |
 | 🎵 **Extract audio** | The audio track of any video. |
+| 📺 **Audio to video** | Turns a song or podcast into an MP4 ready for YouTube: the audio's cover (or a generic cover with the sound wave) over a blurred background, in 1080p. Fast, because the picture doesn't change. |
 | ✂️ **Cut** | Keep only a stretch, without re-encoding when possible (instant). |
-| ✏️ **Edit metadata** | Title, artist, album, year, genre, description, chapters and cover of video and audio files. Covers can come from a file, an image you copied, a web link, or a generated cover. |
+| ✏️ **Edit metadata** | Title, artist, album, year, genre, description, chapters and cover of video and audio files (MP4, MKV, MP3, M4A, FLAC, OGG, Opus, WAV…). Covers can come from a file, an image you copied, a web link, or a generated cover. |
 | 📉 **Compress** | Make a video fit a size (e.g. 10 MB for Discord or 16 MB for WhatsApp) or just smaller. |
 | 🎞️ **GIF** | Turn a stretch of video into a GIF or WebP. |
 
