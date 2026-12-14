@@ -6,7 +6,7 @@ Paste a link (YouTube, Vimeo, Instagram, TikTok, X, SoundCloud, Twitch, Reddit a
 
 ```
 ╭──────────────────────────────────────────────╮
-│   🎬  VideoStudio Terminal Version  v1.0.0   │
+│   🎬  VideoStudio Terminal Version  v1.1.0   │
 ╰──────────────────────────────────────────────╯
 › What do you want to do?
  » 🎬 Download video
