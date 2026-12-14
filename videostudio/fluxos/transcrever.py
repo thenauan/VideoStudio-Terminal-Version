@@ -31,7 +31,15 @@ def garantir_whisper_silencioso():
 
 
 def pergunta_dinamica(tag, itens, config, opcoes, sem_perguntas):
+    if tag == "idioma_legenda_destino":  # traduzir a transcrição: a mesma pergunta (e o mesmo motor) das legendas
+        from videostudio.fluxos import legendas
+        return legendas.pergunta_dinamica(tag, itens, config, opcoes, sem_perguntas)
     return {}
+
+
+def _alvo(op):
+    v = op.get("idioma_legenda_destino") or "original"
+    return None if v == "original" else v
 
 
 def depois_da_tag(tag, itens, config, opcoes):
@@ -45,7 +53,40 @@ def depois_da_tag(tag, itens, config, opcoes):
 
 def saida(acao, item, op):
     nome = op.get("_nome") or item["resumo"].get("titulo") or "transcricao"
-    return nome, (op.get("formato_texto") or ["txt"])[0]
+    ext = (op.get("formato_texto") or ["txt"])[0]
+    return nome, f"{_alvo(op)}.{ext}" if _alvo(op) else ext
+
+
+def _traduzida(item, op, base, midia, ctx, emitir, parar):
+    """Transcrição traduzida: as falas (legenda do site ou a IA ouvindo) traduzidas e gravadas como nome.xx.ext."""
+    from videostudio.fluxos import legendas
+    formatos = op.get("formato_texto") or ["txt", "srt"]
+    trechos, palavras, origem = None, None, None
+    if item["origem"] == "link":
+        legenda = _legenda_do_site(item, op.get("idioma_fala") or "auto", ctx, emitir, parar)
+        if legenda:
+            try:
+                trechos = tm.ler_legenda(legenda)
+            finally:
+                comum.apagar(legenda)
+    if not trechos:
+        if not garantir_whisper_silencioso():
+            raise tm.TranscricaoErro("err_whisper")
+        midia = midia()
+        idioma = op.get("idioma_fala") or "auto"
+        try:
+            dados = tm.reconhecer(midia, op.get("modelo") or ctx.config.get("modelo") or "small",
+                                  None if idioma == "auto" else idioma, emitir, parar.evento, ctx.modelos,
+                                  (item.get("resumo") or {}).get("duracao"), ctx.bins.get("ffmpeg"))
+        except tm.Cancelado:
+            from videostudio.motor.download_motor import Cancelado
+            raise Cancelado from None
+        trechos, palavras, origem = dados["trechos"], dados["palavras"], dados.get("idioma")
+    if not trechos:
+        raise tm.TranscricaoErro("err_empty_subtitles")
+    if origem != _alvo(op):
+        trechos, palavras = legendas.traduzir(trechos, palavras, op, origem, emitir, parar)
+    return tm.gravar(trechos, f"{base}.{_alvo(op)}", formatos, palavras)
 
 
 def _legenda_do_site(item, idioma, ctx, emitir, parar):
@@ -93,6 +134,20 @@ def executar_item(acao, item, op, ctx, emitir, parar):
     nome = op.get("_nome") or item["resumo"].get("titulo") or "transcricao"
     base = str(Path(ctx.pasta) / nome)
     midia, temporario = None, False
+    if _alvo(op):
+        baixada = []
+
+        def obter_midia():
+            m, temp = comum.midia_local(item, ctx, emitir, parar, tipo="bruto_audio")
+            if temp:
+                baixada.append(m)
+            return m
+        try:
+            arquivos = _traduzida(item, op, base, obter_midia, ctx, emitir, parar)
+            return {"arquivos": arquivos, "principal": arquivos[0]}
+        finally:
+            for m in baixada:
+                comum.apagar(m)
     try:
         if item["origem"] == "link":  # legendas do site: instantâneo, sem baixar o áudio
             legenda = _legenda_do_site(item, op.get("idioma_fala") or "auto", ctx, emitir, parar)

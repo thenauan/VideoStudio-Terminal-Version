@@ -206,6 +206,41 @@ def extrair_audio(entrada, saida, formato, bins, kbps=None, emitir=_nada, cancel
     return _trocar_no_fim(tmp, saida)
 
 
+def capa_do_arquivo(entrada, destino, bins, info=None):
+    """A capa embutida no arquivo (MP3, M4A, FLAC, OGG/Opus, WAV) gravada em `destino` (JPG). True se havia."""
+    dados = _capa_atual(entrada) if Path(entrada).suffix.lower() in _CAPA_MUTAGEN else None
+    if dados:
+        Path(destino).write_bytes(dados)
+        return True
+    info = info or sondar(entrada, bins.get("ffprobe"))
+    if info.get("capa_indice") is None:
+        return False
+    r = subprocess.run([bins["ffmpeg"], "-hide_banner", "-loglevel", "error", "-y", "-i", str(entrada),
+                        "-map", f"0:{info['capa_indice']}", "-frames:v", "1", str(destino)], capture_output=True, **_SEM_JANELA)
+    return r.returncode == 0 and Path(destino).exists()
+
+
+def audio_para_video(entrada, saida, imagem, bins, emitir=_nada, cancelado=None, info=None):
+    """Áudio + imagem parada = vídeo MP4 1920x1080 para o YouTube: a capa no centro sobre ela mesma desfocada.
+    A imagem não muda, então o vídeo sai a 2 quadros por segundo com -tune stillimage: rápido e pequeno; o áudio
+    é copiado quando já é AAC."""
+    info = info or sondar(entrada, bins.get("ffprobe"))
+    if not info.get("acodec"):
+        raise MidiaErro("err_no_audio")
+    filtro = ("[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,gblur=sigma=70,"
+              "eq=brightness=-0.12[fundo];[0:v]scale=-2:880:force_original_aspect_ratio=decrease[capa];"
+              "[fundo][capa]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
+    tmp = _tmp_ao_lado(saida)
+    cmd = [bins["ffmpeg"], "-loop", "1", "-framerate", "2", "-i", str(imagem), "-i", str(entrada),
+           "-filter_complex", filtro, "-map", "[v]", "-map", "1:a:0", "-map_metadata", "1",
+           "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-r", "2", "-g", "60",
+           "-c:a"] + (["copy"] if info.get("acodec") == "aac" else ["aac", "-b:a", "192k"]) + \
+          (["-t", f"{info['duracao']:.3f}"] if info.get("duracao") else ["-shortest"]) + \
+          ["-map_chapters", "-1", "-movflags", "+faststart", "-f", "mp4", tmp]
+    rodar(cmd, info.get("duracao"), emitir, cancelado, "md_converting")
+    return _trocar_no_fim(tmp, saida)
+
+
 def converter(entrada, saida, destino, bins, acelerador=None, emitir=_nada, cancelado=None, info=None):
     """Converte para outro formato. Vídeo: copia os fluxos quando o contêiner aceita (MKV/MOV, ou MP4 com H.264);
     senão reconverte com aceleração de hardware quando há. Áudio: como extrair_audio."""
@@ -472,7 +507,12 @@ def escrever_metadados(entrada, bins, campos=None, capa=None, capitulos=None, em
     cmd = [bins["ffmpeg"], "-i", str(entrada), "-i", meta]
     mapas = ["-map", "0"]
     extra = []
-    if capa and ext in (".ogg", ".opus", ".wav", ".webm"):
+    capa_mutagen = None  # OGG, Opus e WAV: o ffmpeg não grava capa nesses; o mutagen grava depois
+    if ext in _CAPA_MUTAGEN:
+        mapas = ["-map", "0:a"]  # a capa antiga (se houver) não passa pelo ffmpeg: volta pelo mutagen
+        capa_mutagen = capa or _capa_atual(entrada)
+        capa = None
+    if capa and ext == ".webm":
         avisos.append("md_cover_unsupported")
         capa = None
     if capa:
@@ -493,12 +533,16 @@ def escrever_metadados(entrada, bins, campos=None, capa=None, capitulos=None, em
                 extra += ["-id3v2_version", "3", f"-metadata:s:v:{n_video}", "title=Album cover",
                           f"-metadata:s:v:{n_video}", "comment=Cover (front)"]
     cmd += mapas + ["-map_metadata", "1", "-map_chapters", "1", "-c", "copy"] + extra
+    if ext in (".ogg", ".opus", ".oga"):  # no Ogg as tags ficam na faixa de áudio: as antigas venceriam as novas
+        cmd += ["-map_metadata:s:a", "1:g"]
     if ext in (".mp4", ".m4a", ".m4b", ".mov"):
         cmd += ["-movflags", "+faststart"]
     cmd.append(tmp)
     try:
         rodar(cmd, info.get("duracao"), emitir, cancelado, "md_metadata")
         os.replace(tmp, entrada)
+        if ext in _CAPA_MUTAGEN:
+            _tags_mutagen(entrada, {**_tags_para_campos(info.get("tags")), **(campos or {})}, capa_mutagen, bins["ffmpeg"])
     finally:
         for t in temporarios + [tmp]:
             try:
@@ -506,6 +550,78 @@ def escrever_metadados(entrada, bins, campos=None, capa=None, capitulos=None, em
             except OSError:
                 pass
     return avisos
+
+
+_CAPA_MUTAGEN = (".ogg", ".opus", ".oga", ".wav")
+
+
+def _capa_atual(caminho):
+    """Os bytes da capa que o arquivo já tem (OGG/Opus: METADATA_BLOCK_PICTURE; WAV: APIC do ID3) ou None."""
+    try:
+        import base64
+        import mutagen
+        from mutagen.flac import Picture
+        f = mutagen.File(str(caminho))
+        if f is None or not f.tags:
+            return None
+        if str(caminho).lower().endswith(".wav"):
+            apic = next((v for k, v in f.tags.items() if k.startswith("APIC")), None)
+            return apic.data if apic else None
+        blocos = f.tags.get("metadata_block_picture") or f.tags.get("METADATA_BLOCK_PICTURE")
+        return Picture(base64.b64decode(blocos[0])).data if blocos else None
+    except Exception:  # noqa: BLE001 - capa ilegível: segue sem ela
+        return None
+
+
+def _tags_mutagen(caminho, campos, capa, ffmpeg):
+    """Capa (e, no WAV, as tags também em ID3, que os players leem melhor que o LIST/INFO) pelo mutagen.
+    `capa`: caminho de imagem, bytes (a capa que já estava) ou None."""
+    import base64
+    import mutagen
+    if isinstance(capa, (str, Path)):
+        img, tmp_img = _capa_jpg(capa, ffmpeg)
+        try:
+            dados = Path(img).read_bytes()
+        finally:
+            if tmp_img:
+                os.remove(tmp_img)
+    else:
+        dados = capa
+    mime = "image/png" if dados and dados[:4] == b"\x89PNG" else "image/jpeg"
+    if str(caminho).lower().endswith(".wav"):
+        from mutagen import id3
+        from mutagen.wave import WAVE
+        f = WAVE(str(caminho))
+        if f.tags is None:
+            f.add_tags()
+        quadros = {"titulo": id3.TIT2, "artista": id3.TPE1, "album": id3.TALB, "faixa": id3.TRCK, "data": id3.TDRC,
+                   "genero": id3.TCON, "idioma": id3.TLAN}
+        for chave, quadro in quadros.items():
+            if campos.get(chave) not in (None, ""):
+                f.tags.setall(quadro.__name__, [quadro(encoding=3, text=str(campos[chave]))])
+        if campos.get("descricao"):
+            f.tags.setall("COMM", [id3.COMM(encoding=3, lang="eng", desc="", text=str(campos["descricao"]))])
+        if dados:
+            f.tags.setall("APIC", [id3.APIC(encoding=3, mime=mime, type=3, desc="Cover", data=dados)])
+        f.save()
+        return
+    if not dados:
+        return
+    from mutagen.flac import Picture
+    f = mutagen.File(str(caminho))
+    if f is None:
+        return
+    pic = Picture()
+    pic.type, pic.mime, pic.desc, pic.data = 3, mime, "Cover", dados
+    try:
+        from PIL import Image
+        import io
+        with Image.open(io.BytesIO(dados)) as im:
+            pic.width, pic.height, pic.depth = im.width, im.height, 24
+    except Exception:  # noqa: BLE001
+        pass
+    f["METADATA_BLOCK_PICTURE"] = [base64.b64encode(pic.write()).decode("ascii")]
+    f.save()
 
 
 def _tags_para_campos(tags):

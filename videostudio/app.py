@@ -123,7 +123,7 @@ def _ytdlp_atualizado(atualizacao_ytdlp, config, args):
 # ---------------------------------------------------------------------------------------------
 ACOES_MENU = ["baixar_video", "baixar_audio", "baixar_imagens", "baixar_legendas", "gerar_legendas", "traduzir_legendas",
               "transcrever", "converter",
-              "extrair_audio", "cortar", "metadados", "comprimir", "gif"]
+              "extrair_audio", "audio_para_video", "cortar", "metadados", "comprimir", "gif"]
 
 
 def _opcoes_menu():

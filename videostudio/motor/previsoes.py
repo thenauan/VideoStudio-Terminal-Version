@@ -124,6 +124,17 @@ def prever(acao, item, opcoes, historico=None, acelerador=None):
         r["tempo"] += 1 if copia else dur_proc * _vel(hist, "audio_x")
         r["extras"].append("extra_cover")
         r["espaco"] = int(tam * 2.5) if tam else None
+    elif acao == "audio_para_video":
+        if baixar:
+            r["etapas"].append("dl_audio")
+            orig = fm.tamanho_formato(fm.melhor_audio(fm.limpar(info.get("formats"))), duracao) if info else None
+            baixou(int(orig * fracao) if orig else None)
+        r["formato"] = ["MP4", "H.264", "1920×1080"]
+        r["tamanho"] = int(dur_proc * (192 + 60) * 125) if dur_proc else None  # áudio AAC + imagem parada
+        r["etapas"] += ["cover_making", "md_converting"]
+        r["reconversao"] = "yes"
+        r["tempo"] += 2 + dur_proc * 0.02
+        r["espaco"] = int(r["tamanho"] * 2) if r["tamanho"] else None
     elif acao == "baixar_imagens":
         r["formato"] = [str(opcoes.get("formato_imagem", "jpg")).upper()]
         r["etapas"] = ["dl_images"]
@@ -181,6 +192,11 @@ def prever(acao, item, opcoes, historico=None, acelerador=None):
             fator = {"tiny": 0.3, "base": 0.5, "small": 1.0, "medium": 2.2, "large-v3": 4.0}.get(opcoes.get("modelo"), 1.0)
             r["tempo"] += dur_proc * _vel(hist, "transcricao_x") * fator
         r["tamanho"] = int(dur_proc * 40) if dur_proc else None  # ~40 bytes de texto por segundo de fala
+        alvo = opcoes.get("idioma_legenda_destino")
+        if alvo and alvo != "original":
+            r["formato"].append(alvo)
+            r["etapas"].append("tl_translating_ai" if opcoes.get("motor_traducao") == "ia" else "tl_translating")
+            r["tempo"] += 3 + (dur_proc or 0) * 0.02
     elif acao in ("converter", "comprimir", "cortar", "gif", "metadados"):
         tam_origem = item.get("tamanho")
         if baixar:

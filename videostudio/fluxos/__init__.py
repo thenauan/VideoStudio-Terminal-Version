@@ -4,7 +4,7 @@ import importlib
 
 MODULOS = {
     "baixar_video": "baixar", "baixar_audio": "baixar", "baixar_imagens": "baixar", "baixar_legendas": "baixar",
-    "gerar_legendas": "legendas", "traduzir_legendas": "legendas", "transcrever": "transcrever", "converter": "converter", "extrair_audio": "extrair_audio", "cortar": "cortar",
+    "gerar_legendas": "legendas", "traduzir_legendas": "legendas", "transcrever": "transcrever", "converter": "converter", "extrair_audio": "extrair_audio", "audio_para_video": "audio_para_video", "cortar": "cortar",
     "metadados": "metadados", "comprimir": "comprimir", "gif": "gif",
 }
 
