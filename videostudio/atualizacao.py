@@ -99,7 +99,7 @@ def novidades(release, limite=8):
 
 
 def _traduzir_texto(texto, alvo):
-    """Pelo endpoint público do Google Tradutor (o mesmo que o motor usa); se ele recusar, pelo deep_translator."""
+    """Pelo endpoint público do Google Tradutor (o mesmo que o motor usa); se ele recusar, as notas ficam em inglês."""
     try:
         import urllib.parse
         corpo = urllib.parse.urlencode({"q": texto}).encode("utf-8")
@@ -114,8 +114,7 @@ def _traduzir_texto(texto, alvo):
             return traduzido
     except Exception:
         pass
-    from deep_translator import GoogleTranslator
-    return GoogleTranslator(source="en", target=alvo).translate(texto)
+    return None
 
 
 def traduzir(itens, idioma):
