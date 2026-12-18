@@ -120,7 +120,7 @@ def _perguntar(painel, padrao):
         signal.signal(signal.SIGINT, padrao)
         print()
         acao = ui.menu(t("interrupt_q"), [(t("interrupt_continue"), "continue"), (t("interrupt_pause"), "pause"),
-                                          (t("interrupt_cancel"), "cancel")], padrao="continue")
+                                          (t("interrupt_cancel"), "cancel")], padrao="continue", legendas="interromper")
     except (KeyboardInterrupt, ui.Cancelado):
         print()
         acao = "pause"

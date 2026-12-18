@@ -83,7 +83,7 @@ def escolher_capa(capa, tem_miniatura=False, audio=False, titulo="", artista="",
     escolhas += [(t("cover_generic"), "generica"), (t("cover_path"), "caminho"), (t("cover_clipboard"), "colar"),
                  (t("cover_web"), "web"), (t("back"), "voltar")]
     while True:
-        como = ui.menu(t("meta_capa"), escolhas)
+        como = ui.menu(t("meta_capa"), escolhas, legendas="capa")
         destino = os.path.join(_pasta_capas(), f"capa_{int(time.time() * 1000)}.jpg")
         try:
             if como in ("site", "site_inteira", "voltar"):

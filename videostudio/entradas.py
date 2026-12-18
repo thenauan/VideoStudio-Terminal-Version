@@ -103,7 +103,7 @@ def _itens_da_playlist(info, config):
         escolha = "primeiro"
     else:
         escolha = ui.menu(t("playlist_q"), [(t("playlist_all", n=len(entradas)), "todos"), (t("playlist_pick"), "escolher"),
-                                             (t("playlist_first"), "primeiro")], padrao="todos")
+                                             (t("playlist_first"), "primeiro")], padrao="todos", legendas="playlist")
     if escolha == "primeiro":
         entradas = entradas[:1]
     elif escolha == "escolher":

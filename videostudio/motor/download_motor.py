@@ -369,7 +369,7 @@ def baixar(info, pedido, ajustes, emitir=_nada, cancelado=None):
     params = parametros_base(ajustes)
     params.update({
         "paths": {"home": pasta, "temp": pasta},
-        "outtmpl": {"default": f"{nome}.%(ext)s", "chapter": f"{nome} - %(section_number)02d %(section_title)s.%(ext)s"},
+        "outtmpl": {"default": f"{nome}.%(ext)s", "chapter": f"{nome}/%(section_number)02d %(section_title)s.%(ext)s"},
         "progress_hooks": [prog.gancho], "postprocessor_hooks": [prog.gancho_pp],
         "concurrent_fragment_downloads": int(pedido.get("fragmentos") or 8),
         "overwrites": bool(pedido.get("substituir")),
@@ -511,7 +511,8 @@ def baixar(info, pedido, ajustes, emitir=_nada, cancelado=None):
                 arquivos.append(th["filepath"])
         principal = arquivos[0] if arquivos else None
     if pedido.get("capitulos") and tipo in ("video", "audio"):
-        for arq in sorted(glob.glob(os.path.join(glob.escape(pasta), glob.escape(nome) + " - *"))):
+        # Os capítulos ficam numa pasta com o nome do vídeo, para não espalhar arquivos soltos
+        for arq in sorted(glob.glob(os.path.join(glob.escape(os.path.join(pasta, nome)), "*"))):
             if os.path.getmtime(arq) >= inicio - 1 and arq not in arquivos:
                 arquivos.append(arq)
     if tipo == "legendas":

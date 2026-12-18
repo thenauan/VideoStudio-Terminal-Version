@@ -116,7 +116,7 @@ def tela(config):
         ui.secao(t("menu_library"), "biblioteca")
         itens = listar(aba, ordem)
         nome_aba = t(dict(ABAS)[aba])
-        opcoes = [(f"{ui.ICONE['item']} {ui.cortar(i['titulo'], ui.largura() - 26)}  " + ui.suave(ui.tamanho(i.get('tamanho'))),
+        opcoes = [(f"{ui.emoji_opcao(i.get('tipo')) if ui.EMOJI and ui.emoji_opcao(i.get('tipo')) else ui.ICONE['item']} {ui.cortar(i['titulo'], ui.largura() - 26)}  " + ui.suave(ui.tamanho(i.get('tamanho'))),
                    i["id"]) for i in itens[:200]]
         if not itens:
             ui.info(t("lib_empty"))
@@ -159,7 +159,7 @@ def _tela_item(item, config):
     if acoes:
         opcoes.append((t("lib_process"), "processar"))
     opcoes += [(t("lib_delete"), "excluir"), (t("back"), "voltar")]
-    escolha = ui.menu(t("lib_item_q"), opcoes, padrao="abrir")
+    escolha = ui.menu(t("lib_item_q"), opcoes, padrao="abrir", legendas="lib_item")
     if escolha == "abrir":
         sistema.abrir(item["caminho"])
     elif escolha == "mostrar":
@@ -167,11 +167,11 @@ def _tela_item(item, config):
     elif escolha == "meta":
         return ("metadados", item["caminho"])
     elif escolha == "processar":
-        acao = ui.menu(t("lib_process_q"), [(f"{ui.icone_acao(a)} {t('action_' + a)}", a) for a in acoes])
+        acao = ui.menu(t("lib_process_q"), [(f"{ui.icone_acao(a)} {t('action_' + a)}", a) for a in acoes], legendas="acao")
         return (acao, item["caminho"])
     elif escolha == "excluir":
         como = ui.menu(t("lib_delete_q"), [(t("lib_delete_list"), "lista"), (t("lib_delete_file"), "arquivo"), (t("back"), "voltar")],
-                       padrao="lista")
+                       padrao="lista", legendas="lib_excluir")
         if como != "voltar":
             remover(item["id"], apagar_arquivo=como == "arquivo")
             ui.ok(t("lib_deleted"))

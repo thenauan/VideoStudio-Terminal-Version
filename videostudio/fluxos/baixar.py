@@ -112,7 +112,7 @@ def pergunta_dinamica(tag, itens, config, opcoes, sem_perguntas):
         if not escolhas:
             escolhas = [(l, l) for l in (i18n.atual, "en")]
         escolhas += [(t("subs_translate_other"), "__traduzir__"), (t("subs_generate_ai"), "__ia__")]
-        valor = ui.menu(t("tag_idioma_legenda"), escolhas, padrao=preferido)
+        valor = ui.menu(t("tag_idioma_legenda"), escolhas, padrao=preferido, legendas="legenda_site")
         if valor == "__ia__":
             from videostudio.fluxos.transcrever import garantir_whisper
             if not garantir_whisper():

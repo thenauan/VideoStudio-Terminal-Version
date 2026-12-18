@@ -59,7 +59,7 @@ def mostrar_erro_analise(e, url, config, sem_perguntas=False):
     if not opcoes:
         return None
     opcoes.append((t("paste_another"), "voltar"))
-    escolha = ui.menu(t("what_now_q"), opcoes, padrao=opcoes[0][1])
+    escolha = ui.menu(t("what_now_q"), opcoes, padrao=opcoes[0][1], legendas="erro")
     if escolha == "voltar":
         return None
     if escolha == "cookies" and not escolher_navegador(config):
@@ -129,7 +129,7 @@ def tratar_falhas(acao, falhos, resultados, ctx):
     if not opcoes:
         return None
     opcoes.append((t("back_to_menu_option"), "voltar"))
-    escolha = ui.menu(t("what_now_q"), opcoes, padrao=opcoes[0][1])
+    escolha = ui.menu(t("what_now_q"), opcoes, padrao=opcoes[0][1], legendas="erro")
     if escolha == "voltar":
         return None
     if escolha == "repetir":

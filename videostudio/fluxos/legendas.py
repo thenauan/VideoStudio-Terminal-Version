@@ -73,9 +73,9 @@ def pergunta_dinamica(tag, itens, config, opcoes, sem_perguntas):
         fmts = opcoes.get("formatos_legenda") or (["srt"] if com_video else ["lrc", "srt"])
         if sem_perguntas:
             return {tag: padrao, "formatos_legenda": fmts}
-        destinos = ui.marcar(t("tag_destino_legenda"), escolhas, marcados=padrao) or ["separado"]
+        destinos = ui.marcar(t("tag_destino_legenda"), escolhas, marcados=padrao, legendas="destino_legenda") or ["separado"]
         if "separado" in destinos:
-            fmts = ui.marcar(t("tag_formatos_legenda"), [(comum.rotulo(r), v) for v, r in FORMATOS], marcados=fmts) or ["srt"]
+            fmts = ui.marcar(t("tag_formatos_legenda"), [(comum.rotulo(r), v) for v, r in FORMATOS], marcados=fmts, legendas="formato_legenda") or ["srt"]
         return {tag: destinos, "formatos_legenda": fmts}
     return {}
 

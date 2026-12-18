@@ -164,7 +164,7 @@ def _retomar_pendentes(config, args):
     if not opcoes:
         return None
     opcoes += [(t("resume_later"), "depois"), (t("resume_discard"), "descartar")]
-    escolha = ui.menu(t("resume_q", n=len(opcoes) - 2), opcoes, padrao=opcoes[0][1])
+    escolha = ui.menu(t("resume_q", n=len(opcoes) - 2), opcoes, padrao=opcoes[0][1], legendas="retomar")
     if escolha == "depois":
         return None
     if escolha == "descartar":
@@ -187,7 +187,7 @@ def menu_principal(config, args, atualizacao_ytdlp):
         _ytdlp_atualizado(atualizacao_ytdlp, config, args)
         print()
         try:
-            opcao = ui.menu(t("menu_q"), _opcoes_menu(), padrao=config.get("ultima_opcao") or "baixar_video")
+            opcao = ui.menu(t("menu_q"), _opcoes_menu(), padrao=config.get("ultima_opcao") or "baixar_video", legendas="acao")
         except ui.Cancelado:
             return 0
         if opcao == "sair":
@@ -236,7 +236,7 @@ def configuracoes(config):
             opcoes.append((t("set_aria2c", state=sim(config.get("aria2c"))), "aria2c"))
         opcoes += [(t("set_check_deps"), "deps"), (t("set_update_tools"), "ferramentas"), (t("set_update_ytdlp"), "ytdlp"),
                    (t("set_open_config"), "abrir"), (t("back"), "voltar")]
-        escolha = ui.menu(t("menu_settings"), opcoes, padrao="voltar")
+        escolha = ui.menu(t("menu_settings"), opcoes, padrao="voltar", legendas="config")
         if escolha == "voltar":
             return None
         if escolha == "pasta":
@@ -265,7 +265,7 @@ def configuracoes(config):
         elif escolha == "modelo":
             from videostudio.motor.acoes import TAGS
             config["modelo"] = ui.menu(t("tag_modelo"), [(t(r[1:]), v) for v, r in TAGS["modelo"]["opcoes"]],
-                                       padrao=config.get("modelo") or "small")
+                                       padrao=config.get("modelo") or "small", legendas="modelo")
         elif escolha == "deps":
             ferramentas.verificar(config)
             from videostudio import dependencias

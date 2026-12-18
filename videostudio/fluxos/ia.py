@@ -147,7 +147,7 @@ def perguntar_motor(config, opcoes, sem_perguntas):
     padrao = opcoes.get("motor_traducao") or config.get("motor_traducao") or "google"
     if sem_perguntas:
         return {"motor_traducao": padrao, "ia": opcoes.get("ia") if padrao == "ia" else None}
-    motor = ui.menu(t("tl_engine_q"), [(t("tl_engine_google"), "google"), (t("tl_engine_ai"), "ia")], padrao=padrao)
+    motor = ui.menu(t("tl_engine_q"), [(t("tl_engine_google"), "google"), (t("tl_engine_ai"), "ia")], padrao=padrao, legendas="motor")
     ia = None
     if motor == "ia":
         try:

@@ -117,7 +117,7 @@ def mostrar_encontrados(itens, config, sem_perguntas=False):
         return
     while True:
         escolha = ui.menu(t("found_q"), [(t("continue"), "seguir"), (f"{ui.ICONE['play']} {t('watch_preview')}", "previa")],
-                          padrao="seguir")
+                          padrao="seguir", legendas="encontrado")
         if escolha == "seguir":
             return
         alvo = itens[0] if len(itens) == 1 else ui.menu(t("preview_which"), [(ui.cortar(i["resumo"].get("titulo", ""), 70), i)
@@ -129,6 +129,9 @@ def mostrar_encontrados(itens, config, sem_perguntas=False):
 # ---------------------------------------------------------------------------------------------
 # Etapa 3: opções (uma pergunta por tag)
 # ---------------------------------------------------------------------------------------------
+GRUPO_LEGENDA = {"extras_audio": "extras", "formato_texto": "formato_legenda"}  # tags com as mesmas legendas
+
+
 def rotulo(texto):
     return t(texto[1:]) if texto.startswith("@") else texto
 
@@ -162,9 +165,9 @@ def perguntar_tags(acao, modulo, itens, config, padrao, item=None, sem_perguntas
         valor = opcoes.get(tag, spec.get("padrao"))
         if spec["tipo"] == "menu":
             escolhas = [(rotulo(r), v) for v, r in spec["opcoes"]]
-            valor = ui.menu(t("tag_" + tag), escolhas, padrao=valor)
+            valor = ui.menu(t("tag_" + tag), escolhas, padrao=valor, legendas=GRUPO_LEGENDA.get(tag, tag))
         elif spec["tipo"] == "marcar":
-            valor = ui.marcar(t("tag_" + tag), [(rotulo(r), v) for v, r in spec["opcoes"]], marcados=valor or [])
+            valor = ui.marcar(t("tag_" + tag), [(rotulo(r), v) for v, r in spec["opcoes"]], marcados=valor or [], legendas=GRUPO_LEGENDA.get(tag, tag))
         elif spec["tipo"] == "sim_nao":
             valor = ui.sim_nao(t("tag_" + tag), padrao=bool(valor))
         opcoes[tag] = valor
@@ -223,7 +226,7 @@ def etapa_pasta(config, sem_perguntas=False, saida=None):
     while True:
         if not (saida or sem_perguntas):
             escolha = ui.menu(t("folder_q"), [(t("folder_use", folder=ui.cortar(pasta, ui.largura() - 20)), "usar"),
-                                               (t("folder_pick"), "janela"), (t("folder_other"), "outra")], padrao="usar")
+                                               (t("folder_pick"), "janela"), (t("folder_other"), "outra")], padrao="usar", legendas="pasta")
             nova = None
             if escolha == "janela":
                 ui.info(t("folder_picker_opening"))
@@ -266,7 +269,7 @@ def resolver_conflitos(acao, modulo, itens, por_item, pasta, sem_perguntas=False
     else:
         rot = t("conflict_q_one", name=f"{repetidos[0][1]}.{repetidos[0][2]}") if len(repetidos) == 1 else t("conflict_q_many", n=len(repetidos))
         escolha = ui.menu(rot, [(t("conflict_rename"), "renomear"), (t("conflict_replace"), "substituir"),
-                                (t("conflict_skip"), "pular")], padrao="renomear")
+                                (t("conflict_skip"), "pular")], padrao="renomear", legendas="conflito")
     pular = set()
     for i, nome, ext in repetidos:
         if escolha == "renomear":
@@ -365,7 +368,7 @@ def etapa_confirmar(acao, modulo, itens, por_item, pasta, config, sem_perguntas=
         if editaveis:
             opcoes.append((t("edit_metadata"), "meta"))
         opcoes.append((t("back_to_options"), "voltar"))
-        escolha = ui.menu(t("ready_q"), opcoes, padrao="comecar")
+        escolha = ui.menu(t("ready_q"), opcoes, padrao="comecar", legendas="pronto")
         if escolha != "meta":
             return escolha
         alvo = editaveis[0] if len(editaveis) == 1 else ui.menu(t("meta_which"), [(ui.cortar(i["resumo"]["titulo"], 70), i)

@@ -6,7 +6,7 @@ Paste a link (YouTube, Vimeo, Instagram, TikTok, X, SoundCloud, Twitch, Reddit a
 
 ```
 ╭──────────────────────────────────────────────╮
-│   🎬  VideoStudio Terminal Version  v1.1.0   │
+│   🎬  VideoStudio Terminal Version  v1.2.0   │
 ╰──────────────────────────────────────────────╯
 › What do you want to do?
  » 🎬 Download video
@@ -126,6 +126,16 @@ videostudio lecture.mp4 --transcribe                       # transcribe a file
 ## ⚖️ Responsible use
 
 Download only what you have the right to download: your own videos, content in the public domain or under a free licence, or content the author allows you to save. VideoStudio **doesn't bypass DRM** (Netflix, Disney+, Spotify and the like aren't supported) and respects each site's limits.
+
+## 👨‍👩‍👧 The family
+
+| App | What it does |
+|---|---|
+| 📚 [BookStudio](https://github.com/thenauan/book-studio) | Audiobooks, e-book translation and synced text, with an interface |
+| ⌨️ [BookStudio Terminal Version](https://github.com/thenauan/BookStudio-Terminal-Version) | The same book tools in the terminal |
+| 🎬 [VideoStudio](https://github.com/thenauan/video-studio) | Download, convert, cut and subtitle videos, with an interface |
+| ⌨️ **VideoStudio Terminal Version** | This app |
+| 🎧 [Audiobook Player](https://github.com/thenauan/audiobook-player) | Listen to your audiobooks with synced text, on the web or the desktop |
 
 ## 🛠️ For developers
 

@@ -48,7 +48,7 @@ def _proxima(feitos, config):
         if "arquivo" in aceita or ("link" in aceita and tem_link):
             escolhas.append((f"{ui.icone_acao(a)} {t('action_' + a)}", a))
     escolhas.append((t("back"), None))
-    acao = ui.menu(t("do_more_q"), escolhas)
+    acao = ui.menu(t("do_more_q"), escolhas, legendas="acao")
     if acao is None:
         return None
     aceita = cat.ACOES[acao]["entrada"]
