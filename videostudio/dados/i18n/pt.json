@@ -57,6 +57,7 @@
  "prompt_links": "Cole os links ou arraste os arquivos",
  "prompt_links_only": "Cole os links",
  "prompt_files_only": "Arraste os arquivos ou cole o caminho",
+ "prompt_cancel_hint": "Enter vazio ou Esc volta ao início.",
  "analyzing": "Analisando {site}…",
  "analyzing_item": "Analisando",
  "playlist_found": "{title}: {n} itens",

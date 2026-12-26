@@ -584,5 +584,6 @@
  "desc_capa_generica": "Сделано в приложении",
  "desc_capa_caminho": "Изображение с вашего компьютера",
  "desc_capa_colar": "Последнее изображение, которое вы скопировали",
- "desc_capa_web": "Приложение загружает изображение по ссылке."
+ "desc_capa_web": "Приложение загружает изображение по ссылке.",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start."
 }

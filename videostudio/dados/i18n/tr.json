@@ -584,5 +584,6 @@
  "desc_capa_generica": "Uygulama tarafından yapılmıştır",
  "desc_capa_caminho": "Bilgisayarınızdan bir resim",
  "desc_capa_colar": "Kopyaladığınız son resim",
- "desc_capa_web": "Uygulama, görüntüyü bağlantıdan indirir"
+ "desc_capa_web": "Uygulama, görüntüyü bağlantıdan indirir",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start."
 }

@@ -221,13 +221,17 @@ def coletar(acao, config, iniciais=None, sem_perguntas=False):
     rotulo = t("prompt_links") if "link" in aceita and "arquivo" in aceita else \
         t("prompt_links_only") if "link" in aceita else t("prompt_files_only")
     pendentes = list(iniciais or [])
+    dica_mostrada = False
     while True:
         if not pendentes:
             if sem_perguntas:
                 return []
+            if not dica_mostrada:
+                ui.info(t("prompt_cancel_hint"))
+                dica_mostrada = True
             pendentes = separar(ui.perguntar(rotulo))
             if not pendentes:
-                continue
+                raise ui.Cancelado
         itens = []
         for p in pendentes:
             if e_link(p):

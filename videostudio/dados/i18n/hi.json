@@ -584,5 +584,6 @@
  "desc_capa_generica": "ऐप द्वारा बनाया गया",
  "desc_capa_caminho": "आपके कंप्यूटर से एक छवि",
  "desc_capa_colar": "आपके द्वारा कॉपी की गई अंतिम छवि",
- "desc_capa_web": "ऐप लिंक से छवि डाउनलोड करता है"
+ "desc_capa_web": "ऐप लिंक से छवि डाउनलोड करता है",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start."
 }

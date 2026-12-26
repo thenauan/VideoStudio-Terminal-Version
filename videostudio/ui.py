@@ -97,7 +97,7 @@ def icone_acao(acao):
 
 # Emoji de cada opção dos menus, pelo valor dela (as que já vêm com emoji no rótulo ficam como estão)
 EMOJI_OPCAO = {
-    "voltar": "🔙", "back": "🔙", "pasta": "📁", "modelo": "🧠", "depois": "⏰", "later": "⏰", "descartar": "🗑️",
+    "voltar": "🔙", "back": "🔙", "cancelar": "🔙", "pasta": "📁", "modelo": "🧠", "depois": "⏰", "later": "⏰", "descartar": "🗑️",
     "discard": "🗑️", "pause": "⏸️", "cancel": "🛑", "type": "📝", "flac": "💎", "wav": "🌊", "opus": "📻",
     "m4b": "📚", "txt": "📄", "epub": "📗", "tiny": "🐇", "base": "🚲", "small": "🚗", "medium": "🚄", "abrir": "📂",
     "words": "🔠", "auto": "🪄", "continue": "🚀", "large-v3": "🧠", "simultaneos": "🚦", "fragmentos": "🧩",
@@ -367,8 +367,26 @@ def espaco_miniatura(colunas=LARGURA_MINIATURA):
 # ---------------------------------------------------------------------------------------------
 # Perguntas
 # ---------------------------------------------------------------------------------------------
+def _bind_escape(pergunta):
+    """Faz a tecla Esc cancelar a pergunta (o questionary só trata Ctrl+C por padrão)."""
+    try:
+        from prompt_toolkit.key_binding import KeyBindings, merge_key_bindings
+        kb = KeyBindings()
+
+        @kb.add("escape")
+        def _esc(event):
+            event.app.exit(exception=KeyboardInterrupt)
+
+        app = pergunta.application
+        app.key_bindings = merge_key_bindings([app.key_bindings, kb]) if app.key_bindings else kb
+        app.ttimeoutlen = 0.1
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def _ask(pergunta):
-    resposta = pergunta.ask()
+    _bind_escape(pergunta)
+    resposta = pergunta.ask(kbi_msg="")
     if resposta is None:  # Esc ou Ctrl+C
         raise Cancelado
     return resposta

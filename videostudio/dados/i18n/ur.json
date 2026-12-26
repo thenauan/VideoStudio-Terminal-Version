@@ -584,5 +584,6 @@
  "desc_capa_generica": "ایپ کے ذریعہ تیار کردہ",
  "desc_capa_caminho": "آپ کے کمپیوٹر سے ایک تصویر",
  "desc_capa_colar": "آخری تصویر جو آپ نے کاپی کی تھی۔",
- "desc_capa_web": "ایپ لنک سے تصویر ڈاؤن لوڈ کرتی ہے۔"
+ "desc_capa_web": "ایپ لنک سے تصویر ڈاؤن لوڈ کرتی ہے۔",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start."
 }

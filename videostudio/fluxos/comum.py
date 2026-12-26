@@ -116,8 +116,11 @@ def mostrar_encontrados(itens, config, sem_perguntas=False):
     if all((i.get("sonda") or {}).get("legenda") for i in itens):
         return
     while True:
-        escolha = ui.menu(t("found_q"), [(t("continue"), "seguir"), (f"{ui.ICONE['play']} {t('watch_preview')}", "previa")],
+        escolha = ui.menu(t("found_q"), [(t("continue"), "seguir"), (f"{ui.ICONE['play']} {t('watch_preview')}", "previa"),
+                                         (t("back_to_menu_option"), "voltar")],
                           padrao="seguir", legendas="encontrado")
+        if escolha == "voltar":
+            raise ui.Cancelado
         if escolha == "seguir":
             return
         alvo = itens[0] if len(itens) == 1 else ui.menu(t("preview_which"), [(ui.cortar(i["resumo"].get("titulo", ""), 70), i)
@@ -226,7 +229,10 @@ def etapa_pasta(config, sem_perguntas=False, saida=None):
     while True:
         if not (saida or sem_perguntas):
             escolha = ui.menu(t("folder_q"), [(t("folder_use", folder=ui.cortar(pasta, ui.largura() - 20)), "usar"),
-                                               (t("folder_pick"), "janela"), (t("folder_other"), "outra")], padrao="usar", legendas="pasta")
+                                               (t("folder_pick"), "janela"), (t("folder_other"), "outra"),
+                                               (t("back_to_menu_option"), "voltar")], padrao="usar", legendas="pasta")
+            if escolha == "voltar":
+                raise ui.Cancelado
             nova = None
             if escolha == "janela":
                 ui.info(t("folder_picker_opening"))
@@ -269,7 +275,9 @@ def resolver_conflitos(acao, modulo, itens, por_item, pasta, sem_perguntas=False
     else:
         rot = t("conflict_q_one", name=f"{repetidos[0][1]}.{repetidos[0][2]}") if len(repetidos) == 1 else t("conflict_q_many", n=len(repetidos))
         escolha = ui.menu(rot, [(t("conflict_rename"), "renomear"), (t("conflict_replace"), "substituir"),
-                                (t("conflict_skip"), "pular")], padrao="renomear", legendas="conflito")
+                                (t("conflict_skip"), "pular"), (t("back_to_menu_option"), "voltar")], padrao="renomear", legendas="conflito")
+        if escolha == "voltar":
+            raise ui.Cancelado
     pular = set()
     for i, nome, ext in repetidos:
         if escolha == "renomear":
@@ -368,7 +376,10 @@ def etapa_confirmar(acao, modulo, itens, por_item, pasta, config, sem_perguntas=
         if editaveis:
             opcoes.append((t("edit_metadata"), "meta"))
         opcoes.append((t("back_to_options"), "voltar"))
+        opcoes.append((t("back_to_menu_option"), "cancelar"))
         escolha = ui.menu(t("ready_q"), opcoes, padrao="comecar", legendas="pronto")
+        if escolha == "cancelar":
+            raise ui.Cancelado
         if escolha != "meta":
             return escolha
         alvo = editaveis[0] if len(editaveis) == 1 else ui.menu(t("meta_which"), [(ui.cortar(i["resumo"]["titulo"], 70), i)

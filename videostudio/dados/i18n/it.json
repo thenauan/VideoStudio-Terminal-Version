@@ -584,5 +584,6 @@
  "desc_capa_generica": "Realizzato dall'app",
  "desc_capa_caminho": "Un'immagine dal tuo computer",
  "desc_capa_colar": "L'ultima immagine copiata",
- "desc_capa_web": "L'app scarica l'immagine dal collegamento"
+ "desc_capa_web": "L'app scarica l'immagine dal collegamento",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start."
 }

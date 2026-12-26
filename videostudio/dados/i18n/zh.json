@@ -584,5 +584,6 @@
  "desc_capa_generica": "由应用程序制作",
  "desc_capa_caminho": "来自您计算机的图像",
  "desc_capa_colar": "您复制的最后一张图像",
- "desc_capa_web": "应用程序从链接下载图像"
+ "desc_capa_web": "应用程序从链接下载图像",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start."
 }

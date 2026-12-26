@@ -584,5 +584,6 @@
  "desc_capa_generica": "مصنوع بواسطة التطبيق",
  "desc_capa_caminho": "صورة من جهاز الكمبيوتر الخاص بك",
  "desc_capa_colar": "آخر صورة قمت بنسخها",
- "desc_capa_web": "يقوم التطبيق بتنزيل الصورة من الرابط"
+ "desc_capa_web": "يقوم التطبيق بتنزيل الصورة من الرابط",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start."
 }

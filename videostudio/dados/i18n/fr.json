@@ -584,5 +584,6 @@
  "desc_capa_generica": "Réalisé par l'application",
  "desc_capa_caminho": "Une image de votre ordinateur",
  "desc_capa_colar": "La dernière image que vous avez copiée",
- "desc_capa_web": "L'application télécharge l'image à partir du lien"
+ "desc_capa_web": "L'application télécharge l'image à partir du lien",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start."
 }

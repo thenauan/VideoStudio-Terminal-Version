@@ -206,7 +206,7 @@ def menu_principal(config, args, atualizacao_ytdlp):
                 resultado = None
             else:
                 resultado = fluxos.executar(opcao, config)
-        except ui.Cancelado:
+        except (ui.Cancelado, KeyboardInterrupt):
             print()
             ui.info(t("back_to_menu"))
             continue

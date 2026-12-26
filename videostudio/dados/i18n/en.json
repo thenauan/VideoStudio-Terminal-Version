@@ -57,6 +57,7 @@
  "prompt_links": "Paste links or drag files here",
  "prompt_links_only": "Paste the links",
  "prompt_files_only": "Drag the files here or paste the path",
+ "prompt_cancel_hint": "Empty Enter or Esc returns to start.",
  "analyzing": "Analyzing {site}…",
  "analyzing_item": "Analyzing",
  "playlist_found": "{title}: {n} items",
