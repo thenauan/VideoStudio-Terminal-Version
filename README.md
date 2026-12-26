@@ -89,7 +89,7 @@ Heavy extras are installed only when you first use the feature that needs them: 
 
 ## 🚀 Usage
 
-Use the arrow keys and Enter; **Esc** goes back. Each task has the same 4 steps:
+Use the arrow keys and Enter; **Esc**, **Ctrl+C**, empty **Enter** on file/link prompts, or the **Back to the menu** option return to the start menu. Each task has the same 4 steps:
 
 1. 🔗 **Links and files**: paste one link or many (one per line or separated by spaces), drag in several files, or paste a playlist/channel and pick the videos. Everything is processed **in parallel**, 3 at a time by default (1 to 6 in ⚙️ Settings), each with its own progress bar.
 2. 🎬 **What was found**: a card for each item, with thumbnail, duration and size, plus a preview.
@@ -120,7 +120,7 @@ videostudio lecture.mp4 --transcribe                       # transcribe a file
 ## 🔒 Privacy
 
 - Transcription and AI subtitles (faster-whisper) run **on your computer**: nothing is uploaded.
-- Translating with Google sends the subtitle text to Google. Translating with AI sends it to the provider you chose (or nowhere, with Ollama).
+- Translating with Google sends the subtitle text to Google. Translating with AI sends it to the provider you chose (including free **NVIDIA NIM** models via `NVIDIA_API_KEY`, or nowhere with local **Ollama**).
 - API keys stay in the system vault (Windows Credential Manager, macOS Keychain…) or in environment variables, never in a text file.
 
 ## ⚖️ Responsible use
