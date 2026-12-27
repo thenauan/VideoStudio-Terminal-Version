@@ -1,3 +1,5 @@
+> 🇧🇷 **Português:** [Leia este README em Português](README.pt-BR.md)
+
 # 🎬 VideoStudio Terminal Version
 
 **Download, convert, subtitle and transcribe video and audio from over a thousand sites, right in your terminal, on Windows, macOS and Linux.**
